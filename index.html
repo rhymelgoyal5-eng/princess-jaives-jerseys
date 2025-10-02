@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Princess Jaives Apparel - Jersey Customization</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d81b60;
+            --primary-light: #e91e63;
+            --primary-dark: #c2185b;
+            --secondary: #f8bbd0;
+            --accent: #f48fb1;
+            --dark: #880e4f;
+            --light: #fce4ec;
+            --text: #333;
+            --text-light: #666;
+            --background: #f9f9f9;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+            --gray-dark: #e0e0e0;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --info: #2196f3;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.12);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.5;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 0.8rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo-icon {
+            font-size: 1.3rem;
+        }
+        
+        .tagline {
+            font-style: italic;
+            font-weight: 300;
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 0.2rem;
+        }
+        
+        .header-badge {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        /* User Controls */
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .btn-login, .btn-logout, .btn-admin {
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+        
+        .btn-login:hover, .btn-logout:hover, .btn-admin:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        /* DAGDAG: Admin Dashboard Link */
+        .admin-dashboard-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow-hover);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .admin-dashboard-link:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 450px;
+            box-shadow: var(--shadow-hover);
+            overflow: hidden;
+            animation: modalFadeIn 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .login-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-dark);
+        }
+        
+        .login-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.7rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+        }
+        
+        .login-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .login-form {
+            display: none;
+        }
+        
+        .login-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-group label i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        select, input, textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(216, 27, 96, 0.2);
+        }
+        
+        .btn-modal {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .btn-modal-primary {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: var(--white);
+        }
+        
+        .btn-modal-primary:hover {
+            background: linear-gradient(to right, var(--primary-dark), var(--dark));
+        }
+        
+        .toggle-signup {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+        }
+        
+        .toggle-signup a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Main Container */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: calc(100vh - 80px);
+            gap: 1rem;
+            padding: 1rem;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr 1fr;
+                height: calc(100vh - 70px);
+            }
+        }
+        
+        /* Panel Styles */
+        .panel {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+        
+        .panel:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .preview-panel {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        h2 i {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        
+        h3 {
+            color: var(--primary-dark);
+            margin: 1rem 0 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        /* Color Options */
+        .color-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.selected {
+            border: 2px solid var(--white);
+            box-shadow: 0 0 0 2px var(--primary), var(--shadow);
+            transform: scale(1.1);
+        }
+        
+        /* Size Options */
+        .size-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .size-option {
+            padding: 0.5rem 0.8rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.8rem;
+            flex: 1;
+            min-width: 40px;
+        }
+        
+        .size-option:hover {
+            border-color: var(--primary);
+            background-color: var(--light);
+        }
+        
+        .size-option.selected {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        
+        /* Material Options */
+        .material-options {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+        
+        .material-option {
+            flex: 1;
+            min-width: 70px;
+            padding: 0.8rem 0.3rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+        
+        .material-option:hover {
+            border-color: var(--primary);
+            background-color: var(--light);
+        }
+        
+        .material-option.selected {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        
+        .material-option i {
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        
+        /* Jersey Preview Container */
+        .jersey-preview-container {
+            position: relative;
+            width: 100%;
+            margin: 1rem 0;
+            perspective: 800px;
+        }
+        
+        .jersey-set {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .jersey-preview {
+            width: 200px;
+            height: 230px;
+            margin: 0 auto;
+            position: relative;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 12px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .short-preview {
+            width: 180px;
+            height: 140px;
+            margin: 0 auto;
+            position: relative;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 8px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .jersey-preview:hover, .short-preview:hover {
+            transform: rotateY(5deg) rotateX(5deg);
+        }
+        
+        .jersey-base, .short-base {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background: linear-gradient(45deg, #0066cc, #0044aa);
+        }
+        
+        /* Basketball Jersey Specific Styles */
+        .basketball-jersey {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .jersey-shoulders {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 25%;
+            background: inherit;
+        }
+        
+        .jersey-body {
+            position: absolute;
+            top: 25%;
+            left: 0;
+            width: 100%;
+            height: 75%;
+            background: inherit;
+        }
+        
+        .jersey-sleeve {
+            position: absolute;
+            top: 0;
+            width: 15%;
+            height: 25%;
+            background: inherit;
+        }
+        
+        .jersey-sleeve.left {
+            left: 0;
+            border-top-right-radius: 10px;
+        }
+        
+        .jersey-sleeve.right {
+            right: 0;
+            border-top-left-radius: 10px;
+        }
+        
+        .jersey-neck {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20%;
+            height: 15%;
+            background: var(--white);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        
+        .jersey-side {
+            position: absolute;
+            top: 25%;
+            width: 10%;
+            height: 75%;
+            background: inherit;
+        }
+        
+        .jersey-side.left {
+            left: 0;
+            border-top-right-radius: 5px;
+        }
+        
+        .jersey-side.right {
+            right: 0;
+            border-top-left-radius: 5px;
+        }
+        
+        /* Front Jersey Styles - Logo sa Gitna, Number sa Ibaba */
+        .front-jersey .jersey-logo-container {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            text-align: center;
+        }
+        
+        .front-jersey .jersey-number-container {
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            text-align: center;
+        }
+        
+        .front-jersey .jersey-team-name {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .front-jersey .jersey-logo {
+            width: 45px;
+            height: 45px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: none;
+            margin: 0 auto;
+        }
+        
+        /* Back Jersey Styles - Number and Name Only */
+        .back-jersey .jersey-number-container {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            text-align: center;
+        }
+        
+        .back-jersey .jersey-name-container {
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            text-align: center;
+        }
+        
+        /* REALISTIC BASKETBALL SHORT STYLES */
+        .basketball-short {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+        }
+        
+        .short-waistband {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: var(--white);
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+        
+        .short-body {
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 80%;
+            height: 50%;
+            background: inherit;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+        
+        .short-legs {
+            position: absolute;
+            top: 70%;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .short-leg {
+            width: 45%;
+            height: 100%;
+            background: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .short-leg.left {
+            border-top-right-radius: 20px;
+            border-bottom-left-radius: 12px;
+            transform: perspective(500px) rotateY(-15deg);
+        }
+        
+        .short-leg.right {
+            border-top-left-radius: 20px;
+            border-bottom-right-radius: 12px;
+            transform: perspective(500px) rotateY(15deg);
+        }
+        
+        .short-leg-inner {
+            position: absolute;
+            width: 80%;
+            height: 60%;
+            top: 20%;
+            background: rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        .short-leg.left .short-leg-inner {
+            right: 10%;
+        }
+        
+        .short-leg.right .short-leg-inner {
+            left: 10%;
+        }
+        
+        .short-number {
+            position: absolute;
+            top: 45%;
+            right: 15%;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Arial Black', sans-serif;
+            z-index: 2;
+        }
+        
+        /* Jersey Accents */
+        .jersey-accent {
+            position: absolute;
+            width: 15%;
+            height: 40%;
+            background: var(--white);
+            opacity: 0.2;
+        }
+        
+        .front-jersey .jersey-accent.left {
+            top: 30%;
+            left: 0;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        
+        .front-jersey .jersey-accent.right {
+            top: 30%;
+            right: 0;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+        
+        .back-jersey .jersey-accent.left {
+            top: 30%;
+            left: 0;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        
+        .back-jersey .jersey-accent.right {
+            top: 30%;
+            right: 0;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+        
+        .jersey-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Arial Black', sans-serif;
+        }
+        
+        .jersey-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Logo Upload */
+        .logo-upload {
+            border: 2px dashed var(--gray-dark);
+            border-radius: 6px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 1rem;
+        }
+        
+        .logo-upload:hover {
+            border-color: var(--primary);
+            background-color: var(--light);
+        }
+        
+        .logo-upload i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo-upload p {
+            margin-bottom: 0.3rem;
+            font-size: 0.8rem;
+        }
+        
+        .logo-upload small {
+            color: var(--text-light);
+            font-size: 0.7rem;
+        }
+        
+        .logo-preview {
+            margin-top: 0.5rem;
+            display: none;
+            max-width: 100%;
+            max-height: 70px;
+            margin: 0 auto;
+        }
+        
+        /* View Toggle */
+        .view-toggle {
+            display: flex;
+            justify-content: center;
+            margin: 0.8rem 0;
+            gap: 0.3rem;
+        }
+        
+        .view-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: 4px;
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .view-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.7rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, var(--primary-dark), var(--dark));
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary);
+            border: 1px solid var(--primary-light);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--light);
+            transform: translateY(-2px);
+        }
+        
+        /* Step Indicator */
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary) 0%, var(--primary) 25%, var(--gray-dark) 25%, var(--gray-dark) 100%);
+            transform: translateY(-50%);
+            z-index: 1;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--gray-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            z-index: 2;
+            position: relative;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+        
+        .step.active {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.3);
+        }
+        
+        .step.completed {
+            background-color: var(--success);
+            color: var(--white);
+        }
+        
+        .step-label {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0.3rem;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .step-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Summary Section */
+        .summary {
+            background: var(--gray);
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-top: 1rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--gray-dark);
+            font-size: 0.8rem;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .summary-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .summary-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--dark));
+            color: var(--white);
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            flex-shrink: 0;
+            font-size: 0.7rem;
+        }
+        
+        /* Tooltips */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 0.3rem;
+        }
+        
+        .tooltip i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+        
+        .tooltip-text {
+            visibility: hidden;
+            width: 150px;
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            border-radius: 4px;
+            padding: 0.3rem;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.7rem;
+            font-weight: normal;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+                gap: 0.8rem;
+            }
+            
+            .panel {
+                padding: 1rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+            
+            .jersey-preview {
+                width: 180px;
+                height: 200px;
+            }
+            
+            .short-preview {
+                width: 160px;
+                height: 120px;
+            }
+            
+            .jersey-number {
+                font-size: 3rem;
+            }
+            
+            .short-number {
+                font-size: 1.5rem;
+            }
+            
+            .jersey-name {
+                font-size: 1rem;
+            }
+            
+            .step-indicator {
+                margin-bottom: 1rem;
+            }
+            
+            .step {
+                width: 25px;
+                height: 25px;
+            }
+            
+            header {
+                padding: 0.6rem 0.8rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .tagline {
+                font-size: 0.7rem;
+            }
+            
+            .user-controls {
+                gap: 0.5rem;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .container {
+                height: calc(100vh - 70px);
+            }
+            
+            .panel {
+                padding: 0.8rem;
+            }
+            
+            .form-group {
+                margin-bottom: 0.8rem;
+            }
+            
+            .jersey-preview {
+                width: 160px;
+                height: 180px;
+            }
+            
+            .short-preview {
+                width: 140px;
+                height: 100px;
+            }
+            
+            .jersey-number {
+                font-size: 2.5rem;
+            }
+            
+            .short-number {
+                font-size: 1.3rem;
+            }
+            
+            .jersey-name {
+                font-size: 0.9rem;
+            }
+            
+            .summary {
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <i class="fas fa-crown logo-icon"></i>
+                <div class="logo">Princess Jaives Apparel</div>
+            </div>
+            <div class="tagline">Customized Jerseys for Champions</div>
+        </div>
+        
+        <div class="header-badge">
+            <i class="fas fa-star"></i> Premium Quality
+        </div>
+        
+        <div class="user-controls">
+            <div class="user-info" id="user-info" style="display: none;">
+                <div class="user-avatar" id="user-avatar">U</div>
+                <span id="user-name">User</span>
+            </div>
+            <button class="btn-login" id="btn-login">
+                <i class="fas fa-sign-in-alt"></i> Mag-login
+            </button>
+            <button class="btn-logout" id="btn-logout" style="display: none;">
+                <i class="fas fa-sign-out-alt"></i> Mag-logout
+            </button>
+            <a href="admin-dashboard.html" class="btn-admin" id="btn-admin" style="display: none;">
+                <i class="fas fa-cog"></i> Admin Dashboard
+            </a>
+        </div>
+    </header>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Mag-login</div>
+                <button class="close-modal" id="close-login">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="login-tabs">
+                    <div class="login-tab active" data-tab="customer">Customer</div>
+                    <div class="login-tab" data-tab="admin">Admin</div>
+                </div>
+                
+                <form class="login-form active" id="customer-login">
+                    <div class="form-group">
+                        <label for="customer-email">
+                            <i class="fas fa-envelope"></i>
+                            Email
+                        </label>
+                        <input type="email" id="customer-email" placeholder="Ilagay ang iyong email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="customer-password" placeholder="Ilagay ang iyong password">
+                    </div>
+                    
+                    <button type="button" class="btn-modal btn-modal-primary" id="customer-login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Mag-login bilang Customer
+                    </button>
+                    
+                    <div class="toggle-signup">
+                        Wala pang account? <a href="#" id="show-customer-signup">Mag-sign up dito</a>
+                    </div>
+                </form>
+                
+                <form class="login-form" id="admin-login">
+                    <div class="form-group">
+                        <label for="admin-username">
+                            <i class="fas fa-user"></i>
+                            Username
+                        </label>
+                        <input type="text" id="admin-username" placeholder="Ilagay ang admin username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="admin-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="admin-password" placeholder="Ilagay ang admin password">
+                    </div>
+                    
+                    <button type="button" class="btn-modal btn-modal-primary" id="admin-login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Mag-login bilang Admin
+                    </button>
+                    
+                    <div class="toggle-signup">
+                        Wala pang admin account? <a href="#" id="show-admin-signup">Mag-sign up dito</a>
+                    </div>
+                </form>
+                
+                <!-- Customer Sign Up Form -->
+                <form class="login-form" id="customer-signup">
+                    <div class="form-group">
+                        <label for="signup-name">
+                            <i class="fas fa-user"></i>
+                            Buong Pangalan
+                        </label>
+                        <input type="text" id="signup-name" placeholder="Ilagay ang iyong buong pangalan">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">
+                            <i class="fas fa-envelope"></i>
+                            Email
+                        </label>
+                        <input type="email" id="signup-email" placeholder="Ilagay ang iyong email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="signup-password" placeholder="Gumawa ng password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-confirm">
+                            <i class="fas fa-lock"></i>
+                            Kumpirmahin ang Password
+                        </label>
+                        <input type="password" id="signup-confirm" placeholder="Kumpirmahin ang password">
+                    </div>
+                    
+                    <button type="button" class="btn-modal btn-modal-primary" id="customer-signup-btn">
+                        <i class="fas fa-user-plus"></i> Gumawa ng Customer Account
+                    </button>
+                    
+                    <div class="toggle-signup">
+                        May account na? <a href="#" id="show-customer-login">Mag-login dito</a>
+                    </div>
+                </form>
+                
+                <!-- Admin Sign Up Form -->
+                <form class="login-form" id="admin-signup">
+                    <div class="form-group">
+                        <label for="admin-signup-name">
+                            <i class="fas fa-user"></i>
+                            Buong Pangalan
+                        </label>
+                        <input type="text" id="admin-signup-name" placeholder="Ilagay ang iyong buong pangalan">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="admin-signup-username">
+                            <i class="fas fa-user-tag"></i>
+                            Username
+                        </label>
+                        <input type="text" id="admin-signup-username" placeholder="Gumawa ng username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="admin-signup-email">
+                            <i class="fas fa-envelope"></i>
+                            Email
+                        </label>
+                        <input type="email" id="admin-signup-email" placeholder="Ilagay ang iyong email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="admin-signup-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="admin-signup-password" placeholder="Gumawa ng password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="admin-signup-confirm">
+                            <i class="fas fa-lock"></i>
+                            Kumpirmahin ang Password
+                        </label>
+                        <input type="password" id="admin-signup-confirm" placeholder="Kumpirmahin ang password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="admin-code">
+                            <i class="fas fa-key"></i>
+                            Admin Code
+                            <span class="tooltip">
+                                <i class="fas fa-question-circle"></i>
+                                <span class="tooltip-text">Kailangan ng admin code para makapag-sign up bilang admin</span>
+                            </span>
+                        </label>
+                        <input type="password" id="admin-code" placeholder="Ilagay ang admin code">
+                    </div>
+                    
+                    <button type="button" class="btn-modal btn-modal-primary" id="admin-signup-btn">
+                        <i class="fas fa-user-shield"></i> Gumawa ng Admin Account
+                    </button>
+                    
+                    <div class="toggle-signup">
+                        May admin account na? <a href="#" id="show-admin-login">Mag-login dito</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="panel customization-panel">
+            <h2><i class="fas fa-pencil-alt"></i> I-customize ang Iyong Jersey</h2>
+            
+            <div class="step-indicator">
+                <div class="step active">
+                    1
+                    <span class="step-label">Uri</span>
+                </div>
+                <div class="step">
+                    2
+                    <span class="step-label">Disenyo</span>
+                </div>
+                <div class="step">
+                    3
+                    <span class="step-label">Personal</span>
+                </div>
+                <div class="step">
+                    4
+                    <span class="step-label">Detalye</span>
+                </div>
+            </div>
+            
+            <div class="step-content active" id="step1">
+                <div class="form-group">
+                    <label for="jersey-type">
+                        <i class="fas fa-tshirt"></i>
+                        Uri ng Jersey
+                        <span class="tooltip">
+                            <i class="fas fa-question-circle"></i>
+                            <span class="tooltip-text">Piliin ang uri ng jersey na nais mong i-customize</span>
+                        </span>
+                    </label>
+                    <select id="jersey-type">
+                        <option value="basketball">Basketball Jersey</option>
+                        <option value="volleyball">Volleyball Jersey</option>
+                        <option value="football">Football Jersey</option>
+                        <option value="baseball">Baseball Jersey</option>
+                        <option value="cycling">Cycling Jersey</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sleeve-type">
+                        <i class="fas fa-vest"></i>
+                        Uri ng Manggas
+                    </label>
+                    <select id="sleeve-type">
+                        <option value="sleeveless">Walang Manggas</option>
+                        <option value="short">Maikling Manggas</option>
+                        <option value="long">Mahabang Manggas</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-shopping-bag"></i>
+                        Kasamang Short
+                        <span class="tooltip">
+                            <i class="fas fa-question-circle"></i>
+                            <span class="tooltip-text">Kasama na ang short sa set</span>
+                        </span>
+                    </label>
+                    <div style="padding: 0.7rem; background: var(--light); border-radius: 6px; font-size: 0.9rem;">
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i> Kasama na ang Basketball Short
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="previousStep()">
+                        <i class="fas fa-arrow-left"></i> Bumalik
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Susunod <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="step-content" id="step2">
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-palette"></i>
+                        Piliin ang Kulay ng Jersey
+                    </label>
+                    <div class="color-options">
+                        <div class="color-option selected" style="background-color: #0066cc;" data-color="#0066cc" data-name="Royal Blue"></div>
+                        <div class="color-option" style="background-color: #cc0000;" data-color="#cc0000" data-name="Crimson Red"></div>
+                        <div class="color-option" style="background-color: #00cc66;" data-color="#00cc66" data-name="Emerald Green"></div>
+                        <div class="color-option" style="background-color: #ffcc00;" data-color="#ffcc00" data-name="Gold Yellow"></div>
+                        <div class="color-option" style="background-color: #6600cc;" data-color="#6600cc" data-name="Purple Haze"></div>
+                        <div class="color-option" style="background-color: #000000;" data-color="#000000" data-name="Jet Black"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-tshirt"></i>
+                        Materyal ng Jersey
+                    </label>
+                    <div class="material-options">
+                        <div class="material-option selected" data-material="dri-fit">
+                            <i class="fas fa-wind"></i>
+                            Dri-Fit
+                        </div>
+                        <div class="material-option" data-material="cotton">
+                            <i class="fas fa-leaf"></i>
+                            Cotton
+                        </div>
+                        <div class="material-option" data-material="mesh">
+                            <i class="fas fa-th-large"></i>
+                            Mesh
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="previousStep()">
+                        <i class="fas fa-arrow-left"></i> Bumalik
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Susunod <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="step-content" id="step3">
+                <div class="form-group">
+                    <label for="jersey-number">
+                        <i class="fas fa-hashtag"></i>
+                        Numero sa Jersey
+                    </label>
+                    <input type="number" id="jersey-number" min="0" max="99" value="10">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jersey-name">
+                        <i class="fas fa-signature"></i>
+                        Pangalan sa Jersey
+                    </label>
+                    <input type="text" id="jersey-name" placeholder="Ilagay ang pangalan" maxlength="15">
+                </div>
+                
+                <div class="form-group">
+                    <label for="team-name">
+                        <i class="fas fa-users"></i>
+                        Pangalan ng Team (Opsiyonal)
+                    </label>
+                    <input type="text" id="team-name" placeholder="Ilagay ang pangalan ng team" maxlength="20">
+                </div>
+                
+                <div class="form-group">
+                    <label for="logo-upload">
+                        <i class="fas fa-image"></i>
+                        I-upload ang Logo (Opsiyonal)
+                    </label>
+                    <div class="logo-upload" id="logo-upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>I-click para pumili ng logo</p>
+                        <small>JPG, PNG, SVG. Max: 2MB</small>
+                        <input type="file" id="logo-file" accept="image/*" style="display: none;">
+                        <img id="logo-preview" class="logo-preview" alt="Logo preview">
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="previousStep()">
+                        <i class="fas fa-arrow-left"></i> Bumalik
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Susunod <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="step-content" id="step4">
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-ruler"></i>
+                        Piliin ang Sukat
+                    </label>
+                    <div class="size-options">
+                        <div class="size-option" data-size="XS">XS</div>
+                        <div class="size-option" data-size="S">S</div>
+                        <div class="size-option selected" data-size="M">M</div>
+                        <div class="size-option" data-size="L">L</div>
+                        <div class="size-option" data-size="XL">XL</div>
+                        <div class="size-option" data-size="XXL">XXL</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">
+                        <i class="fas fa-calculator"></i>
+                        Dami
+                    </label>
+                    <input type="number" id="quantity" min="1" value="1">
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="previousStep()">
+                        <i class="fas fa-arrow-left"></i> Bumalik
+                    </button>
+                    <button class="btn btn-primary" onclick="addToCart()">
+                        <i class="fas fa-shopping-cart"></i> Idagdag sa Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="panel preview-panel">
+            <h2><i class="fas fa-eye"></i> Preview ng Iyong Jersey Set</h2>
+            
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="front">Harapan</button>
+                <button class="view-btn" data-view="back">Likuran</button>
+            </div>
+            
+            <div class="jersey-preview-container">
+                <div class="jersey-set">
+                    <!-- Front Jersey - Logo sa Gitna, Number sa Ibaba -->
+                    <div class="jersey-preview front-jersey" id="jersey-front">
+                        <div class="basketball-jersey">
+                            <div class="jersey-base" id="jersey-base"></div>
+                            <div class="jersey-shoulders"></div>
+                            <div class="jersey-body"></div>
+                            <div class="jersey-sleeve left"></div>
+                            <div class="jersey-sleeve right"></div>
+                            <div class="jersey-neck"></div>
+                            <div class="jersey-side left"></div>
+                            <div class="jersey-side right"></div>
+                            
+                            <!-- Front Jersey Specific Elements -->
+                            <div class="jersey-accent left"></div>
+                            <div class="jersey-accent right"></div>
+                            
+                            <div class="jersey-team-name" id="preview-team-name">TEAM NAME</div>
+                            <div class="jersey-logo-container">
+                                <div class="jersey-logo" id="jersey-logo-front"></div>
+                            </div>
+                            <div class="jersey-number-container">
+                                <div class="jersey-number" id="preview-number">10</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- REALISTIC BASKETBALL SHORT - Number lang sa kanan -->
+                    <div class="short-preview" id="short-preview">
+                        <div class="basketball-short">
+                            <div class="short-base" id="short-base"></div>
+                            <div class="short-waistband"></div>
+                            <div class="short-body"></div>
+                            <div class="short-legs">
+                                <div class="short-leg left">
+                                    <div class="short-leg-inner"></div>
+                                </div>
+                                <div class="short-leg right">
+                                    <div class="short-leg-inner"></div>
+                                </div>
+                            </div>
+                            <div class="short-number" id="short-number">10</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jersey-set" id="jersey-back" style="display: none;">
+                    <!-- Back Jersey - Number and Name Only -->
+                    <div class="jersey-preview back-jersey">
+                        <div class="basketball-jersey">
+                            <div class="jersey-base" id="jersey-base-back"></div>
+                            <div class="jersey-shoulders"></div>
+                            <div class="jersey-body"></div>
+                            <div class="jersey-sleeve left"></div>
+                            <div class="jersey-sleeve right"></div>
+                            <div class="jersey-neck"></div>
+                            <div class="jersey-side left"></div>
+                            <div class="jersey-side right"></div>
+                            
+                            <!-- Back Jersey Specific Elements -->
+                            <div class="jersey-accent left"></div>
+                            <div class="jersey-accent right"></div>
+                            
+                            <div class="jersey-number-container">
+                                <div class="jersey-number" id="preview-number-back">10</div>
+                            </div>
+                            <div class="jersey-name-container">
+                                <div class="jersey-name" id="preview-name-back">PANGALAN</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- REALISTIC BASKETBALL SHORT - Number lang sa kanan -->
+                    <div class="short-preview">
+                        <div class="basketball-short">
+                            <div class="short-base" id="short-base-back"></div>
+                            <div class="short-waistband"></div>
+                            <div class="short-body"></div>
+                            <div class="short-legs">
+                                <div class="short-leg left">
+                                    <div class="short-leg-inner"></div>
+                                </div>
+                                <div class="short-leg right">
+                                    <div class="short-leg-inner"></div>
+                                </div>
+                            </div>
+                            <div class="short-number" id="short-number-back">10</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary">
+                <h3><i class="fas fa-clipboard-list"></i> Detalye ng Jersey Set:</h3>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Uri:</span>
+                    <span class="summary-value" id="summary-type">Basketball (Walang Manggas)</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Kulay:</span>
+                    <span class="summary-value" id="summary-color">Royal Blue</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Materyal:</span>
+                    <span class="summary-value" id="summary-material">Dri-Fit</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Sukat:</span>
+                    <span class="summary-value" id="summary-size">M</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Dami:</span>
+                    <span class="summary-value" id="summary-quantity">1</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Kasama:</span>
+                    <span class="summary-value">Jersey + Short</span>
+                </div>
+                
+                <div class="summary-item" id="team-summary" style="display: none;">
+                    <span class="summary-label">Team:</span>
+                    <span class="summary-value" id="summary-team">-</span>
+                </div>
+                
+                <div class="summary-item" id="logo-summary" style="display: none;">
+                    <span class="summary-label">Logo:</span>
+                    <span class="summary-value" id="summary-logo">Kasama</span>
+                </div>
+                
+                <div class="price" id="summary-price">₱899.00</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DAGDAG: Floating Admin Dashboard Link -->
+    <a href="admin-dashboard.html" class="admin-dashboard-link" id="floating-admin-link" style="display: none;">
+        <i class="fas fa-tachometer-alt"></i>
+        Admin Dashboard
+    </a>
+
+    <footer>
+        <p>© 2023 Princess Jaives Apparel - Lahat ng Karapatan ay Nakalaan</p>
+    </footer>
+
+    <script>
+        // Shared Data Storage between Frontend and Admin
+        const STORAGE_KEYS = {
+            DESIGNS: 'pja_customer_designs',
+            USERS: 'pja_users',
+            CURRENT_USER: 'pja_current_user'
+        };
+
+        let currentStep = 1;
+        const totalSteps = 4;
+        let logoUrl = null;
+        let currentUser = null;
+        let isAdmin = false;
+
+        // Initialize shared data storage
+        function initializeSharedStorage() {
+            // Check if designs data exists
+            if (!localStorage.getItem(STORAGE_KEYS.DESIGNS)) {
+                const sampleDesigns = [
+                    {
+                        id: Date.now(),
+                        customer: "Juan Dela Cruz",
+                        jerseyType: "Basketball Jersey",
+                        sleeveType: "Walang Manggas",
+                        size: "M",
+                        color: "#0066cc",
+                        colorName: "Royal Blue",
+                        material: "dri-fit",
+                        jerseyNumber: "10",
+                        jerseyName: "JUAN",
+                        teamName: "EAGLES",
+                        logo: null,
+                        quantity: 1,
+                        price: 899,
+                        status: "pending",
+                        date: new Date().toISOString().split('T')[0],
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.DESIGNS, JSON.stringify(sampleDesigns));
+            }
+
+            // Check if users data exists
+            if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
+                const defaultUsers = [{
+                    id: '1',
+                    name: 'Administrator',
+                    email: 'admin@princessjaives.com',
+                    username: 'admin',
+                    password: 'admin123',
+                    role: 'admin',
+                    createdAt: new Date().toISOString()
+                }];
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(defaultUsers));
+            }
+        }
+
+        // Save design to shared storage
+        function saveDesignToStorage(designData) {
+            const designs = JSON.parse(localStorage.getItem(STORAGE_KEYS.DESIGNS) || '[]');
+            const newDesign = {
+                id: Date.now(),
+                ...designData,
+                status: "pending",
+                date: new Date().toISOString().split('T')[0],
+                createdAt: new Date().toISOString()
+            };
+            
+            designs.push(newDesign);
+            localStorage.setItem(STORAGE_KEYS.DESIGNS, JSON.stringify(designs));
+            
+            return newDesign;
+        }
+
+        // Initialize the customization system
+        function initializeCustomization() {
+            // Initialize color selection
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    updateJerseyColor(this.dataset.color, this.dataset.name);
+                    updateSummary();
+                });
+            });
+            
+            // Initialize size selection
+            document.querySelectorAll('.size-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.size-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    updateSummary();
+                });
+            });
+            
+            // Initialize material selection
+            document.querySelectorAll('.material-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.material-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    updateSummary();
+                });
+            });
+            
+            // Update jersey number in real-time
+            document.getElementById('jersey-number').addEventListener('input', function() {
+                const number = this.value || '10';
+                document.getElementById('preview-number').textContent = number;
+                document.getElementById('preview-number-back').textContent = number;
+                document.getElementById('short-number').textContent = number;
+                document.getElementById('short-number-back').textContent = number;
+                updateSummary();
+            });
+            
+            // Update jersey name in real-time (back only)
+            document.getElementById('jersey-name').addEventListener('input', function() {
+                const name = this.value.toUpperCase() || 'PANGALAN';
+                document.getElementById('preview-name-back').textContent = name;
+                updateSummary();
+            });
+            
+            // Update team name in real-time (front only)
+            document.getElementById('team-name').addEventListener('input', function() {
+                const teamName = this.value.toUpperCase() || 'TEAM NAME';
+                document.getElementById('preview-team-name').textContent = teamName;
+                updateSummary();
+            });
+            
+            // Update quantity
+            document.getElementById('quantity').addEventListener('input', function() {
+                updateSummary();
+            });
+            
+            // Update jersey type and sleeve type
+            document.getElementById('jersey-type').addEventListener('change', updateSummary);
+            document.getElementById('sleeve-type').addEventListener('change', updateSummary);
+            
+            // Logo upload functionality
+            const logoUploadArea = document.getElementById('logo-upload-area');
+            const logoFileInput = document.getElementById('logo-file');
+            const logoPreview = document.getElementById('logo-preview');
+            
+            logoUploadArea.addEventListener('click', function() {
+                logoFileInput.click();
+            });
+            
+            logoFileInput.addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const file = e.target.files[0];
+                    
+                    // Check file size (max 2MB)
+                    if (file.size > 2 * 1024 * 1024) {
+                        alert('Ang file ay masyadong malaki. Pumili ng file na mas mababa sa 2MB.');
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        logoUrl = e.target.result;
+                        logoPreview.src = logoUrl;
+                        logoPreview.style.display = 'block';
+                        
+                        // Update front jersey with logo (sa gitna)
+                        document.getElementById('jersey-logo-front').style.backgroundImage = `url(${logoUrl})`;
+                        document.getElementById('jersey-logo-front').style.display = 'block';
+                        
+                        // Show short number (laging visible)
+                        document.getElementById('short-number').style.display = 'block';
+                        document.getElementById('short-number-back').style.display = 'block';
+                        
+                        // Show logo in summary
+                        document.getElementById('logo-summary').style.display = 'flex';
+                        updateSummary();
+                    }
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // View toggle functionality
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const view = this.dataset.view;
+                    if (view === 'front') {
+                        document.getElementById('jersey-front').parentElement.style.display = 'flex';
+                        document.getElementById('jersey-back').style.display = 'none';
+                    } else {
+                        document.getElementById('jersey-front').parentElement.style.display = 'none';
+                        document.getElementById('jersey-back').style.display = 'flex';
+                    }
+                });
+            });
+            
+            // Login/Logout functionality
+            document.getElementById('btn-login').addEventListener('click', function() {
+                document.getElementById('login-modal').style.display = 'flex';
+                showCustomerLoginForm();
+            });
+            
+            document.getElementById('close-login').addEventListener('click', function() {
+                document.getElementById('login-modal').style.display = 'none';
+            });
+            
+            document.getElementById('btn-logout').addEventListener('click', function() {
+                logout();
+            });
+            
+            // Login tabs
+            document.querySelectorAll('.login-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const tabType = this.dataset.tab;
+                    if (tabType === 'customer') {
+                        showCustomerLoginForm();
+                    } else {
+                        showAdminLoginForm();
+                    }
+                });
+            });
+            
+            // Toggle between login and signup forms
+            document.getElementById('show-customer-signup').addEventListener('click', function(e) {
+                e.preventDefault();
+                showCustomerSignupForm();
+            });
+            
+            document.getElementById('show-customer-login').addEventListener('click', function(e) {
+                e.preventDefault();
+                showCustomerLoginForm();
+            });
+            
+            document.getElementById('show-admin-signup').addEventListener('click', function(e) {
+                e.preventDefault();
+                showAdminSignupForm();
+            });
+            
+            document.getElementById('show-admin-login').addEventListener('click', function(e) {
+                e.preventDefault();
+                showAdminLoginForm();
+            });
+            
+            // Login buttons
+            document.getElementById('customer-login-btn').addEventListener('click', function() {
+                const email = document.getElementById('customer-email').value;
+                const password = document.getElementById('customer-password').value;
+                
+                if (email && password) {
+                    // Check against stored users
+                    const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+                    const user = users.find(u => u.email === email && u.role === 'customer');
+                    if (user) {
+                        if (user.password === password) {
+                            login(user.name, 'customer', user.email);
+                        } else {
+                            alert('Hindi wasto ang password.');
+                        }
+                    } else {
+                        alert('Walang customer account na naka-register sa email na ito.');
+                    }
+                } else {
+                    alert('Pakilagay ang iyong email at password.');
+                }
+            });
+            
+            document.getElementById('admin-login-btn').addEventListener('click', function() {
+                const username = document.getElementById('admin-username').value;
+                const password = document.getElementById('admin-password').value;
+                
+                // Check against stored admin users
+                const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+                const adminUser = users.find(u => u.username === username && u.role === 'admin');
+                if (adminUser) {
+                    if (adminUser.password === password) {
+                        login(adminUser.name, 'admin', adminUser.email);
+                    } else {
+                        alert('Hindi wasto ang password.');
+                    }
+                } else {
+                    alert('Walang admin account na naka-register sa username na ito.');
+                }
+            });
+            
+            // Sign up buttons
+            document.getElementById('customer-signup-btn').addEventListener('click', function() {
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+                const confirmPassword = document.getElementById('signup-confirm').value;
+                
+                if (!name || !email || !password) {
+                    alert('Pakikumpleto ang lahat ng field.');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    alert('Ang mga password ay hindi nagtutugma.');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    alert('Ang password ay dapat hindi bababa sa 6 na karakter.');
+                    return;
+                }
+                
+                // Check if email already exists
+                const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+                if (users.find(u => u.email === email)) {
+                    alert('Mayroon nang account na naka-register sa email na ito.');
+                    return;
+                }
+                
+                // Create user data
+                const userData = {
+                    id: Date.now().toString(),
+                    name: name,
+                    email: email,
+                    password: password,
+                    role: 'customer',
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Save user data to localStorage
+                users.push(userData);
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+                
+                alert('Matagumpay na nagawa ang iyong customer account! Maaari ka nang mag-login.');
+                showCustomerLoginForm();
+            });
+            
+            document.getElementById('admin-signup-btn').addEventListener('click', function() {
+                const name = document.getElementById('admin-signup-name').value;
+                const username = document.getElementById('admin-signup-username').value;
+                const email = document.getElementById('admin-signup-email').value;
+                const password = document.getElementById('admin-signup-password').value;
+                const confirmPassword = document.getElementById('admin-signup-confirm').value;
+                const adminCode = document.getElementById('admin-code').value;
+                
+                if (!name || !username || !email || !password || !adminCode) {
+                    alert('Pakikumpleto ang lahat ng field.');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    alert('Ang mga password ay hindi nagtutugma.');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    alert('Ang password ay dapat hindi bababa sa 6 na karakter.');
+                    return;
+                }
+                
+                if (adminCode !== 'PJA2023') {
+                    alert('Hindi wasto ang admin code.');
+                    return;
+                }
+                
+                // Check if email already exists
+                const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+                if (users.find(u => u.email === email)) {
+                    alert('Mayroon nang account na naka-register sa email na ito.');
+                    return;
+                }
+                
+                // Check if username already exists
+                if (users.find(u => u.username === username)) {
+                    alert('Ang username na ito ay may gumagamit na.');
+                    return;
+                }
+                
+                // Create user data
+                const userData = {
+                    id: Date.now().toString(),
+                    name: name,
+                    email: email,
+                    password: password,
+                    role: 'admin',
+                    username: username,
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Save user data to localStorage
+                users.push(userData);
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+                
+                alert('Matagumpay na nagawa ang iyong admin account! Maaari ka nang mag-login.');
+                showAdminLoginForm();
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === document.getElementById('login-modal')) {
+                    document.getElementById('login-modal').style.display = 'none';
+                }
+            });
+            
+            // Initialize the step indicator
+            updateStepIndicator();
+        }
+        
+        function showCustomerLoginForm() {
+            document.querySelectorAll('.login-form').forEach(form => form.classList.remove('active'));
+            document.getElementById('customer-login').classList.add('active');
+            document.querySelector('.login-tab[data-tab="customer"]').classList.add('active');
+            document.querySelector('.login-tab[data-tab="admin"]').classList.remove('active');
+        }
+        
+        function showAdminLoginForm() {
+            document.querySelectorAll('.login-form').forEach(form => form.classList.remove('active'));
+            document.getElementById('admin-login').classList.add('active');
+            document.querySelector('.login-tab[data-tab="customer"]').classList.remove('active');
+            document.querySelector('.login-tab[data-tab="admin"]').classList.add('active');
+        }
+        
+        function showCustomerSignupForm() {
+            document.querySelectorAll('.login-form').forEach(form => form.classList.remove('active'));
+            document.getElementById('customer-signup').classList.add('active');
+            document.querySelectorAll('.login-tab').forEach(tab => tab.classList.remove('active'));
+        }
+        
+        function showAdminSignupForm() {
+            document.querySelectorAll('.login-form').forEach(form => form.classList.remove('active'));
+            document.getElementById('admin-signup').classList.add('active');
+            document.querySelectorAll('.login-tab').forEach(tab => tab.classList.remove('active'));
+        }
+        
+        function login(user, role, email) {
+            currentUser = { name: user, role: role, email: email };
+            isAdmin = role === 'admin';
+            
+            // Update UI based on login status
+            document.getElementById('btn-login').style.display = 'none';
+            document.getElementById('btn-logout').style.display = 'flex';
+            document.getElementById('user-info').style.display = 'flex';
+            document.getElementById('user-name').textContent = user;
+            document.getElementById('user-avatar').textContent = user.charAt(0).toUpperCase();
+
+            // Show admin dashboard link if admin
+            if (isAdmin) {
+                document.getElementById('btn-admin').style.display = 'flex';
+                document.getElementById('floating-admin-link').style.display = 'flex';
+            } else {
+                document.getElementById('btn-admin').style.display = 'none';
+                document.getElementById('floating-admin-link').style.display = 'none';
+            }
+
+            // Close login modal
+            document.getElementById('login-modal').style.display = 'none';
+
+            // Save current user to localStorage
+            localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+
+            alert(`Maligayang pagbabalik, ${user}!`);
+        }
+
+        function logout() {
+            currentUser = null;
+            isAdmin = false;
+
+            // Update UI based on logout status
+            document.getElementById('btn-login').style.display = 'flex';
+            document.getElementById('btn-logout').style.display = 'none';
+            document.getElementById('user-info').style.display = 'none';
+            document.getElementById('btn-admin').style.display = 'none';
+            document.getElementById('floating-admin-link').style.display = 'none';
+
+            // Remove current user from localStorage
+            localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+
+            alert('Matagumpay na nag-logout!');
+        }
+
+        // Check if user is already logged in on page load
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+            if (savedUser) {
+                const userData = JSON.parse(savedUser);
+                login(userData.name, userData.role, userData.email);
+            }
+        }
+
+        // Step navigation functions
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateStepIndicator();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                updateStepIndicator();
+            }
+        }
+
+        function updateStepIndicator() {
+            const steps = document.querySelectorAll('.step');
+            steps.forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    step.classList.add('completed');
+                } else if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+
+            // Update progress line
+            const progressLine = document.querySelector('.step-indicator::before');
+            if (progressLine) {
+                const progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+                document.querySelector('.step-indicator').style.setProperty('--progress', `${progressPercent}%`);
+            }
+        }
+
+        function updateJerseyColor(color, colorName) {
+            // Update jersey base color
+            document.querySelectorAll('.jersey-base').forEach(el => {
+                el.style.background = `linear-gradient(45deg, ${color}, ${darkenColor(color, 20)})`;
+            });
+
+            // Update short base color
+            document.querySelectorAll('.short-base').forEach(el => {
+                el.style.background = `linear-gradient(45deg, ${color}, ${darkenColor(color, 20)})`;
+            });
+
+            // Update summary
+            document.getElementById('summary-color').textContent = colorName;
+        }
+
+        function darkenColor(color, percent) {
+            // Simple function to darken a color
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) - amt;
+            const G = (num >> 8 & 0x00FF) - amt;
+            const B = (num & 0x0000FF) - amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        function updateSummary() {
+            // Update jersey type
+            const jerseyType = document.getElementById('jersey-type').value;
+            const sleeveType = document.getElementById('sleeve-type').value;
+            document.getElementById('summary-type').textContent = `${jerseyType.charAt(0).toUpperCase() + jerseyType.slice(1)} (${sleeveType})`;
+
+            // Update material
+            const selectedMaterial = document.querySelector('.material-option.selected');
+            document.getElementById('summary-material').textContent = selectedMaterial ? selectedMaterial.dataset.material.toUpperCase() : 'Dri-Fit';
+
+            // Update size
+            const selectedSize = document.querySelector('.size-option.selected');
+            document.getElementById('summary-size').textContent = selectedSize ? selectedSize.dataset.size : 'M';
+
+            // Update quantity
+            const quantity = document.getElementById('quantity').value;
+            document.getElementById('summary-quantity').textContent = quantity;
+
+            // Update team name if provided
+            const teamName = document.getElementById('team-name').value;
+            if (teamName) {
+                document.getElementById('team-summary').style.display = 'flex';
+                document.getElementById('summary-team').textContent = teamName;
+            } else {
+                document.getElementById('team-summary').style.display = 'none';
+            }
+
+            // Update price based on quantity
+            const basePrice = 899;
+            const totalPrice = basePrice * quantity;
+            document.getElementById('summary-price').textContent = `₱${totalPrice.toFixed(2)}`;
+        }
+
+        function addToCart() {
+            if (!currentUser) {
+                alert('Kailangan mong mag-login muna bago magdagdag sa cart!');
+                document.getElementById('login-modal').style.display = 'flex';
+                return;
+            }
+
+            // Collect all customization data
+            const jerseyType = document.getElementById('jersey-type').value;
+            const sleeveType = document.getElementById('sleeve-type').value;
+            const selectedColor = document.querySelector('.color-option.selected');
+            const selectedMaterial = document.querySelector('.material-option.selected');
+            const selectedSize = document.querySelector('.size-option.selected');
+            const jerseyNumber = document.getElementById('jersey-number').value || '10';
+            const jerseyName = document.getElementById('jersey-name').value || 'PANGALAN';
+            const teamName = document.getElementById('team-name').value;
+            const quantity = document.getElementById('quantity').value || 1;
+
+            // Create design data object
+            const designData = {
+                customer: currentUser.name,
+                jerseyType: jerseyType.charAt(0).toUpperCase() + jerseyType.slice(1) + ' Jersey',
+                sleeveType: sleeveType,
+                size: selectedSize ? selectedSize.dataset.size : 'M',
+                color: selectedColor ? selectedColor.dataset.color : '#0066cc',
+                colorName: selectedColor ? selectedColor.dataset.name : 'Royal Blue',
+                material: selectedMaterial ? selectedMaterial.dataset.material : 'dri-fit',
+                jerseyNumber: jerseyNumber,
+                jerseyName: jerseyName.toUpperCase(),
+                teamName: teamName ? teamName.toUpperCase() : '',
+                logo: logoUrl,
+                quantity: parseInt(quantity),
+                price: 899 * parseInt(quantity)
+            };
+
+            // Save to shared storage
+            const savedDesign = saveDesignToStorage(designData);
+
+            // Show success message
+            alert(`Matagumpay na naidagdag ang iyong customized jersey sa cart!\n\nOrder ID: ${savedDesign.id}\nPresyo: ₱${savedDesign.price.toFixed(2)}`);
+
+            // Reset form for next design (optional)
+            // resetCustomizationForm();
+
+            console.log('Design saved:', savedDesign);
+        }
+
+        function resetCustomizationForm() {
+            // Reset to step 1
+            currentStep = 1;
+            updateStepIndicator();
+            document.querySelectorAll('.step-content').forEach((content, index) => {
+                content.classList.toggle('active', index === 0);
+            });
+
+            // Reset form values
+            document.getElementById('jersey-number').value = '10';
+            document.getElementById('jersey-name').value = '';
+            document.getElementById('team-name').value = '';
+            document.getElementById('quantity').value = '1';
+
+            // Reset logo
+            logoUrl = null;
+            document.getElementById('logo-preview').style.display = 'none';
+            document.getElementById('jersey-logo-front').style.display = 'none';
+            document.getElementById('logo-file').value = '';
+
+            // Reset selections
+            document.querySelectorAll('.color-option').forEach((opt, index) => {
+                opt.classList.toggle('selected', index === 0);
+            });
+            document.querySelectorAll('.size-option').forEach((opt, index) => {
+                opt.classList.toggle('selected', index === 2); // M size
+            });
+            document.querySelectorAll('.material-option').forEach((opt, index) => {
+                opt.classList.toggle('selected', index === 0); // Dri-Fit
+            });
+
+            // Reset preview
+            updateJerseyColor('#0066cc', 'Royal Blue');
+            document.getElementById('preview-number').textContent = '10';
+            document.getElementById('preview-number-back').textContent = '10';
+            document.getElementById('short-number').textContent = '10';
+            document.getElementById('short-number-back').textContent = '10';
+            document.getElementById('preview-name-back').textContent = 'PANGALAN';
+            document.getElementById('preview-team-name').textContent = 'TEAM NAME';
+
+            updateSummary();
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSharedStorage();
+            initializeCustomization();
+            checkLoginStatus();
+            updateSummary();
+
+            // Set initial jersey color
+            updateJerseyColor('#0066cc', 'Royal Blue');
+        });
+    </script>
+</body>
+</html>

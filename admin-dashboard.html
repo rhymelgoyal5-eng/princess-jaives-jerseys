@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Princess Jaives Apparel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d81b60;
+            --primary-light: #e91e63;
+            --primary-dark: #c2185b;
+            --secondary: #f8bbd0;
+            --accent: #f48fb1;
+            --dark: #880e4f;
+            --light: #fce4ec;
+            --text: #333;
+            --text-light: #666;
+            --background: #f9f9f9;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+            --gray-dark: #e0e0e0;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --info: #2196f3;
+            --danger: #f44336;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.12);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+        
+        .admin-badge {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .btn-logout {
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+        }
+        
+        .btn-logout:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        /* Main Layout */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: calc(100vh - 80px);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 1.5rem 0;
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-bottom: 0.2rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.5rem;
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            background: var(--primary);
+            color: var(--white);
+            border-right: 4px solid var(--dark);
+        }
+        
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .stat-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+        
+        .stat-card.pending {
+            border-left-color: var(--warning);
+        }
+        
+        .stat-card.completed {
+            border-left-color: var(--success);
+        }
+        
+        .stat-card.processing {
+            border-left-color: var(--info);
+        }
+        
+        .stat-card.cancelled {
+            border-left-color: var(--danger);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card .stat-icon {
+            background: var(--light);
+            color: var(--primary);
+        }
+        
+        .stat-card.pending .stat-icon {
+            background: #fff3e0;
+            color: var(--warning);
+        }
+        
+        .stat-card.completed .stat-icon {
+            background: #e8f5e8;
+            color: var(--success);
+        }
+        
+        .stat-card.processing .stat-icon {
+            background: #e3f2fd;
+            color: var(--info);
+        }
+        
+        .stat-card.cancelled .stat-icon {
+            background: #ffebee;
+            color: var(--danger);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* Table Styles */
+        .table-container {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .table-header {
+            padding: 1.2rem 1.5rem;
+            background: var(--light);
+            border-bottom: 1px solid var(--gray-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--gray);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gray-dark);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+        
+        .btn-success:hover {
+            background: #388e3c;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: var(--white);
+        }
+        
+        .btn-warning:hover {
+            background: #f57c00;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+        
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-dark);
+        }
+        
+        th {
+            background: var(--gray);
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            font-size: 0.85rem;
+        }
+        
+        tr:hover {
+            background: var(--light);
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-pending {
+            background: #fff3e0;
+            color: var(--warning);
+        }
+        
+        .status-processing {
+            background: #e3f2fd;
+            color: var(--info);
+        }
+        
+        .status-completed {
+            background: #e8f5e8;
+            color: var(--success);
+        }
+        
+        .status-cancelled {
+            background: #ffebee;
+            color: var(--danger);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.3rem;
+        }
+        
+        .btn-small {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.7rem;
+        }
+
+        /* JERSEY PREVIEW STYLES - SAME AS CUSTOMER VIEW */
+        .jersey-preview-container {
+            position: relative;
+            width: 100%;
+            margin: 1rem 0;
+            perspective: 800px;
+        }
+        
+        .jersey-set {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .jersey-preview {
+            width: 200px;
+            height: 230px;
+            margin: 0 auto;
+            position: relative;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 12px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .short-preview {
+            width: 180px;
+            height: 140px;
+            margin: 0 auto;
+            position: relative;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 8px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .jersey-preview:hover, .short-preview:hover {
+            transform: rotateY(5deg) rotateX(5deg);
+        }
+        
+        .jersey-base, .short-base {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+        }
+        
+        /* Basketball Jersey Specific Styles */
+        .basketball-jersey {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .jersey-shoulders {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 25%;
+            background: inherit;
+        }
+        
+        .jersey-body {
+            position: absolute;
+            top: 25%;
+            left: 0;
+            width: 100%;
+            height: 75%;
+            background: inherit;
+        }
+        
+        .jersey-sleeve {
+            position: absolute;
+            top: 0;
+            width: 15%;
+            height: 25%;
+            background: inherit;
+        }
+        
+        .jersey-sleeve.left {
+            left: 0;
+            border-top-right-radius: 10px;
+        }
+        
+        .jersey-sleeve.right {
+            right: 0;
+            border-top-left-radius: 10px;
+        }
+        
+        .jersey-neck {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20%;
+            height: 15%;
+            background: var(--white);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        
+        .jersey-side {
+            position: absolute;
+            top: 25%;
+            width: 10%;
+            height: 75%;
+            background: inherit;
+        }
+        
+        .jersey-side.left {
+            left: 0;
+            border-top-right-radius: 5px;
+        }
+        
+        .jersey-side.right {
+            right: 0;
+            border-top-left-radius: 5px;
+        }
+        
+        /* Front Jersey Styles - Logo sa Gitna, Number sa Ibaba */
+        .front-jersey .jersey-logo-container {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            text-align: center;
+        }
+        
+        .front-jersey .jersey-number-container {
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            text-align: center;
+        }
+        
+        .front-jersey .jersey-team-name {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .front-jersey .jersey-logo {
+            width: 45px;
+            height: 45px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0 auto;
+        }
+        
+        /* Back Jersey Styles - Number and Name Only */
+        .back-jersey .jersey-number-container {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            text-align: center;
+        }
+        
+        .back-jersey .jersey-name-container {
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            text-align: center;
+        }
+        
+        /* REALISTIC BASKETBALL SHORT STYLES */
+        .basketball-short {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+        }
+        
+        .short-waistband {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: var(--white);
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+        
+        .short-body {
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 80%;
+            height: 50%;
+            background: inherit;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+        
+        .short-legs {
+            position: absolute;
+            top: 70%;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .short-leg {
+            width: 45%;
+            height: 100%;
+            background: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .short-leg.left {
+            border-top-right-radius: 20px;
+            border-bottom-left-radius: 12px;
+            transform: perspective(500px) rotateY(-15deg);
+        }
+        
+        .short-leg.right {
+            border-top-left-radius: 20px;
+            border-bottom-right-radius: 12px;
+            transform: perspective(500px) rotateY(15deg);
+        }
+        
+        .short-leg-inner {
+            position: absolute;
+            width: 80%;
+            height: 60%;
+            top: 20%;
+            background: rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        .short-leg.left .short-leg-inner {
+            right: 10%;
+        }
+        
+        .short-leg.right .short-leg-inner {
+            left: 10%;
+        }
+        
+        .short-number {
+            position: absolute;
+            top: 45%;
+            right: 15%;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Arial Black', sans-serif;
+            z-index: 2;
+        }
+        
+        /* Jersey Accents */
+        .jersey-accent {
+            position: absolute;
+            width: 15%;
+            height: 40%;
+            background: var(--white);
+            opacity: 0.2;
+        }
+        
+        .front-jersey .jersey-accent.left {
+            top: 30%;
+            left: 0;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        
+        .front-jersey .jersey-accent.right {
+            top: 30%;
+            right: 0;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+        
+        .back-jersey .jersey-accent.left {
+            top: 30%;
+            left: 0;
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        
+        .back-jersey .jersey-accent.right {
+            top: 30%;
+            right: 0;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+        
+        .jersey-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Arial Black', sans-serif;
+        }
+        
+        .jersey-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* View Toggle */
+        .view-toggle {
+            display: flex;
+            justify-content: center;
+            margin: 0.8rem 0;
+            gap: 0.3rem;
+        }
+        
+        .view-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: 4px;
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .view-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-hover);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .design-preview {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .preview-section {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .preview-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .design-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-group {
+            margin-bottom: 1rem;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .detail-value {
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+        
+        .login-box {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-hover);
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-group label i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--gray-dark);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(216, 27, 96, 0.2);
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .btn-login:hover {
+            background: linear-gradient(to right, var(--primary-dark), var(--dark));
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .design-preview {
+                flex-direction: column;
+            }
+            
+            .design-details {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .jersey-preview {
+                width: 180px;
+                height: 200px;
+            }
+            
+            .short-preview {
+                width: 160px;
+                height: 120px;
+            }
+            
+            .jersey-number {
+                font-size: 3rem;
+            }
+            
+            .short-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen (Initial State) -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-crown"></i>
+                    <div class="login-title">Princess Jaives Apparel</div>
+                </div>
+                <p>Admin Dashboard - Mangyaring mag-login</p>
+            </div>
+            
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-username">
+                        <i class="fas fa-user"></i>
+                        Username
+                    </label>
+                    <input type="text" id="admin-username" placeholder="Ilagay ang admin username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-password">
+                        <i class="fas fa-lock"></i>
+                        Password
+                    </label>
+                    <input type="password" id="admin-password" placeholder="Ilagay ang admin password" required>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Mag-login bilang Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard (Hidden Initially) -->
+    <div id="dashboard" style="display: none;">
+        <header>
+            <div class="logo-container">
+                <i class="fas fa-crown logo-icon"></i>
+                <div class="logo">Princess Jaives Apparel</div>
+                <div class="admin-badge">
+                    <i class="fas fa-shield-alt"></i> Admin Dashboard
+                </div>
+            </div>
+            
+            <div class="user-controls">
+                <div class="user-info">
+                    <div class="user-avatar" id="admin-avatar">A</div>
+                    <span id="admin-name">Administrator</span>
+                </div>
+                <button class="btn-logout" id="btn-admin-logout">
+                    <i class="fas fa-sign-out-alt"></i> Mag-logout
+                </button>
+            </div>
+        </header>
+        
+        <div class="dashboard-container">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-page="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="orders">
+                            <i class="fas fa-shopping-cart"></i>
+                            Mga Order
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="designs">
+                            <i class="fas fa-palette"></i>
+                            Mga Disenyo
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="customers">
+                            <i class="fas fa-users"></i>
+                            Mga Customer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-arrow-left"></i>
+                            Bumalik sa Store
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div id="page-dashboard" class="page-content">
+                    <div class="page-header">
+                        <h1 class="page-title">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </h1>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="refreshData()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-value" id="total-orders">0</div>
+                            <div class="stat-label">Kabuuang Mga Order</div>
+                        </div>
+                        
+                        <div class="stat-card pending">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-value" id="pending-orders">0</div>
+                            <div class="stat-label">Pending na Order</div>
+                        </div>
+                        
+                        <div class="stat-card processing">
+                            <div class="stat-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="stat-value" id="processing-orders">0</div>
+                            <div class="stat-label">Processing</div>
+                        </div>
+                        
+                        <div class="stat-card completed">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-value" id="completed-orders">0</div>
+                            <div class="stat-label">Natapos na</div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2 class="table-title">
+                                <i class="fas fa-clock"></i>
+                                Mga Kamakailang Order
+                            </h2>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Jersey Type</th>
+                                    <th>Petsa</th>
+                                    <th>Status</th>
+                                    <th>Presyo</th>
+                                    <th>Mga Aksyon</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders">
+                                <!-- Recent orders will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Orders Page -->
+                <div id="page-orders" class="page-content" style="display: none;">
+                    <div class="page-header">
+                        <h1 class="page-title">
+                            <i class="fas fa-shopping-cart"></i>
+                            Pamamahala ng Order
+                        </h1>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="refreshData()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2 class="table-title">
+                                <i class="fas fa-list"></i>
+                                Lahat ng Mga Order
+                            </h2>
+                            <div class="table-actions">
+                                <select id="status-filter" onchange="filterOrders()">
+                                    <option value="all">Lahat ng Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Jersey Type</th>
+                                    <th>Petsa</th>
+                                    <th>Status</th>
+                                    <th>Presyo</th>
+                                    <th>Mga Aksyon</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-orders">
+                                <!-- All orders will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Designs Page -->
+                <div id="page-designs" class="page-content" style="display: none;">
+                    <div class="page-header">
+                        <h1 class="page-title">
+                            <i class="fas fa-palette"></i>
+                            Mga Custom na Disenyo
+                        </h1>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2 class="table-title">
+                                <i class="fas fa-tshirt"></i>
+                                Lahat ng Mga Disenyo
+                            </h2>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Design ID</th>
+                                    <th>Customer</th>
+                                    <th>Jersey Type</th>
+                                    <th>Kulay</th>
+                                    <th>Numero</th>
+                                    <th>Pangalan</th>
+                                    <th>Petsa</th>
+                                    <th>Mga Aksyon</th>
+                                </tr>
+                            </thead>
+                            <tbody id="designs-list">
+                                <!-- Designs will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Customers Page -->
+                <div id="page-customers" class="page-content" style="display: none;">
+                    <div class="page-header">
+                        <h1 class="page-title">
+                            <i class="fas fa-users"></i>
+                            Pamamahala ng Customer
+                        </h1>
+                    </div>
+                    
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2 class="table-title">
+                                <i class="fas fa-user-friends"></i>
+                                Lahat ng Mga Customer
+                            </h2>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer ID</th>
+                                    <th>Pangalan</th>
+                                    <th>Email</th>
+                                    <th>Uri</th>
+                                    <th>Petsa ng Pagrehistro</th>
+                                    <th>Bilang ng Order</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-list">
+                                <!-- Customers will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="order-details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Detalye ng Order at Disenyo</div>
+                <button class="close-modal" onclick="closeModal('order-details-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="order-details-content">
+                    <!-- Order details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Storage Keys
+        const STORAGE_KEYS = {
+            DESIGNS: 'pja_customer_designs',
+            USERS: 'pja_users',
+            CURRENT_ADMIN: 'pja_current_admin'
+        };
+
+        let currentAdmin = null;
+        let allDesigns = [];
+        let allUsers = [];
+
+        // Initialize Admin Dashboard
+        function initializeAdminDashboard() {
+            checkAdminLogin();
+            setupEventListeners();
+            loadData();
+        }
+
+        // Check if admin is logged in
+        function checkAdminLogin() {
+            const savedAdmin = localStorage.getItem(STORAGE_KEYS.CURRENT_ADMIN);
+            if (savedAdmin) {
+                const adminData = JSON.parse(savedAdmin);
+                loginAdmin(adminData);
+            }
+        }
+
+        // Admin Login
+        function loginAdmin(adminData) {
+            currentAdmin = adminData;
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('admin-name').textContent = adminData.name;
+            document.getElementById('admin-avatar').textContent = adminData.name.charAt(0).toUpperCase();
+            
+            // Save to localStorage
+            localStorage.setItem(STORAGE_KEYS.CURRENT_ADMIN, JSON.stringify(adminData));
+        }
+
+        // Admin Logout
+        function logoutAdmin() {
+            currentAdmin = null;
+            localStorage.removeItem(STORAGE_KEYS.CURRENT_ADMIN);
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('admin-username').value;
+                const password = document.getElementById('admin-password').value;
+                
+                // Check admin credentials
+                const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+                const adminUser = users.find(u => u.username === username && u.role === 'admin');
+                
+                if (adminUser && adminUser.password === password) {
+                    loginAdmin(adminUser);
+                } else {
+                    alert('Hindi wasto ang username o password.');
+                }
+            });
+            
+            // Logout button
+            document.getElementById('btn-admin-logout').addEventListener('click', logoutAdmin);
+            
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === 'index.html') return;
+                    
+                    e.preventDefault();
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding page
+                    const page = this.dataset.page;
+                    document.querySelectorAll('.page-content').forEach(p => p.style.display = 'none');
+                    document.getElementById(`page-${page}`).style.display = 'block';
+                });
+            });
+        }
+
+        // Load data from localStorage
+        function loadData() {
+            allDesigns = JSON.parse(localStorage.getItem(STORAGE_KEYS.DESIGNS) || '[]');
+            allUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+            
+            updateDashboard();
+            updateOrdersPage();
+            updateDesignsPage();
+            updateCustomersPage();
+        }
+
+        // Refresh data
+        function refreshData() {
+            loadData();
+            alert('Na-refresh na ang data!');
+        }
+
+        // Update dashboard statistics
+        function updateDashboard() {
+            const totalOrders = allDesigns.length;
+            const pendingOrders = allDesigns.filter(d => d.status === 'pending').length;
+            const processingOrders = allDesigns.filter(d => d.status === 'processing').length;
+            const completedOrders = allDesigns.filter(d => d.status === 'completed').length;
+            
+            document.getElementById('total-orders').textContent = totalOrders;
+            document.getElementById('pending-orders').textContent = pendingOrders;
+            document.getElementById('processing-orders').textContent = processingOrders;
+            document.getElementById('completed-orders').textContent = completedOrders;
+            
+            // Show recent orders (last 5)
+            const recentOrders = allDesigns.slice(-5).reverse();
+            const recentOrdersHtml = recentOrders.map(order => `
+                <tr>
+                    <td>#${order.id}</td>
+                    <td>${order.customer}</td>
+                    <td>${order.jerseyType}</td>
+                    <td>${order.date}</td>
+                    <td><span class="status-badge status-${order.status}">${order.status}</span></td>
+                    <td>₱${order.price.toFixed(2)}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-small btn-primary" onclick="viewOrderDetails(${order.id})">
+                                <i class="fas fa-eye"></i> Tingnan
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            document.getElementById('recent-orders').innerHTML = recentOrdersHtml;
+        }
+
+        // Update orders page
+        function updateOrdersPage() {
+            const ordersHtml = allDesigns.map(order => `
+                <tr>
+                    <td>#${order.id}</td>
+                    <td>${order.customer}</td>
+                    <td>${order.jerseyType}</td>
+                    <td>${order.date}</td>
+                    <td><span class="status-badge status-${order.status}">${order.status}</span></td>
+                    <td>₱${order.price.toFixed(2)}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-small btn-primary" onclick="viewOrderDetails(${order.id})">
+                                <i class="fas fa-eye"></i> Tingnan
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            document.getElementById('all-orders').innerHTML = ordersHtml;
+        }
+
+        // Filter orders by status
+        function filterOrders() {
+            const status = document.getElementById('status-filter').value;
+            const rows = document.getElementById('all-orders').getElementsByTagName('tr');
+            
+            for (let row of rows) {
+                if (status === 'all') {
+                    row.style.display = '';
+                } else {
+                    const statusBadge = row.querySelector('.status-badge');
+                    if (statusBadge && statusBadge.classList.contains(`status-${status}`)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            }
+        }
+
+        // Update designs page
+        function updateDesignsPage() {
+            const designsHtml = allDesigns.map(design => `
+                <tr>
+                    <td>#${design.id}</td>
+                    <td>${design.customer}</td>
+                    <td>${design.jerseyType}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 20px; height: 20px; border-radius: 50%; background: ${design.color}; border: 1px solid #ddd;"></div>
+                            ${design.colorName}
+                        </div>
+                    </td>
+                    <td>${design.jerseyNumber}</td>
+                    <td>${design.jerseyName}</td>
+                    <td>${design.date}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-small btn-primary" onclick="viewOrderDetails(${design.id})">
+                                <i class="fas fa-eye"></i> Tingnan
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            document.getElementById('designs-list').innerHTML = designsHtml;
+        }
+
+        // Update customers page
+        function updateCustomersPage() {
+            const customerUsers = allUsers.filter(user => user.role === 'customer');
+            
+            const customersHtml = customerUsers.map(user => {
+                const userOrders = allDesigns.filter(design => design.customer === user.name);
+                
+                return `
+                <tr>
+                    <td>#${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>Customer</td>
+                    <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+                    <td>${userOrders.length}</td>
+                </tr>
+                `;
+            }).join('');
+            
+            document.getElementById('customers-list').innerHTML = customersHtml;
+        }
+
+        // View order details - NOW WITH EXACT SAME JERSEY DESIGN AS CUSTOMER VIEW
+        function viewOrderDetails(orderId) {
+            const order = allDesigns.find(d => d.id === orderId);
+            if (!order) return;
+            
+            const modalContent = document.getElementById('order-details-content');
+            modalContent.innerHTML = `
+                <div class="design-preview">
+                    <div class="preview-section">
+                        <div class="preview-title">Harapan ng Jersey</div>
+                        <div class="jersey-preview-container">
+                            <div class="jersey-set">
+                                <div class="jersey-preview front-jersey">
+                                    <div class="basketball-jersey">
+                                        <div class="jersey-base" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-shoulders" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-body" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-sleeve left" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-sleeve right" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-neck"></div>
+                                        <div class="jersey-side left" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-side right" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        
+                                        <div class="jersey-accent left"></div>
+                                        <div class="jersey-accent right"></div>
+                                        
+                                        <div class="jersey-team-name">${order.teamName || 'TEAM NAME'}</div>
+                                        <div class="jersey-logo-container">
+                                            ${order.logo ? `<div class="jersey-logo" style="background-image: url(${order.logo}); display: block;"></div>` : ''}
+                                        </div>
+                                        <div class="jersey-number-container">
+                                            <div class="jersey-number">${order.jerseyNumber}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="short-preview">
+                                    <div class="basketball-short">
+                                        <div class="short-base" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="short-waistband"></div>
+                                        <div class="short-body" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="short-legs">
+                                            <div class="short-leg left" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})">
+                                                <div class="short-leg-inner"></div>
+                                            </div>
+                                            <div class="short-leg right" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})">
+                                                <div class="short-leg-inner"></div>
+                                            </div>
+                                        </div>
+                                        <div class="short-number">${order.jerseyNumber}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-section">
+                        <div class="preview-title">Likuran ng Jersey</div>
+                        <div class="jersey-preview-container">
+                            <div class="jersey-set">
+                                <div class="jersey-preview back-jersey">
+                                    <div class="basketball-jersey">
+                                        <div class="jersey-base" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-shoulders" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-body" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-sleeve left" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-sleeve right" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-neck"></div>
+                                        <div class="jersey-side left" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="jersey-side right" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        
+                                        <div class="jersey-accent left"></div>
+                                        <div class="jersey-accent right"></div>
+                                        
+                                        <div class="jersey-number-container">
+                                            <div class="jersey-number">${order.jerseyNumber}</div>
+                                        </div>
+                                        <div class="jersey-name-container">
+                                            <div class="jersey-name">${order.jerseyName}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="short-preview">
+                                    <div class="basketball-short">
+                                        <div class="short-base" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="short-waistband"></div>
+                                        <div class="short-body" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})"></div>
+                                        <div class="short-legs">
+                                            <div class="short-leg left" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})">
+                                                <div class="short-leg-inner"></div>
+                                            </div>
+                                            <div class="short-leg right" style="background: linear-gradient(45deg, ${order.color}, ${darkenColor(order.color, 20)})">
+                                                <div class="short-leg-inner"></div>
+                                            </div>
+                                        </div>
+                                        <div class="short-number">${order.jerseyNumber}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="design-details">
+                    <div class="detail-group">
+                        <div class="detail-label">Order ID</div>
+                        <div class="detail-value">#${order.id}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Customer</div>
+                        <div class="detail-value">${order.customer}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Jersey Type</div>
+                        <div class="detail-value">${order.jerseyType}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Sleeve Type</div>
+                        <div class="detail-value">${order.sleeveType}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Size</div>
+                        <div class="detail-value">${order.size}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Color</div>
+                        <div class="detail-value">${order.colorName}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Material</div>
+                        <div class="detail-value">${order.material.toUpperCase()}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Jersey Number</div>
+                        <div class="detail-value">${order.jerseyNumber}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Jersey Name</div>
+                        <div class="detail-value">${order.jerseyName}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Team Name</div>
+                        <div class="detail-value">${order.teamName || 'N/A'}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Logo</div>
+                        <div class="detail-value">${order.logo ? '✓ May Logo' : 'Walang Logo'}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Quantity</div>
+                        <div class="detail-value">${order.quantity}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Price</div>
+                        <div class="detail-value">₱${order.price.toFixed(2)}</div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value"><span class="status-badge status-${order.status}">${order.status}</span></div>
+                    </div>
+                    <div class="detail-group">
+                        <div class="detail-label">Order Date</div>
+                        <div class="detail-value">${order.date}</div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons" style="justify-content: center; margin-top: 1.5rem;">
+                    <button class="btn btn-success" onclick="updateOrderStatus(${order.id}, 'processing')" ${order.status === 'processing' || order.status === 'completed' ? 'disabled' : ''}>
+                        <i class="fas fa-cog"></i> Simulan ang Processing
+                    </button>
+                    <button class="btn btn-warning" onclick="updateOrderStatus(${order.id}, 'completed')" ${order.status === 'completed' ? 'disabled' : ''}>
+                        <i class="fas fa-check"></i> Mark as Completed
+                    </button>
+                    <button class="btn btn-danger" onclick="updateOrderStatus(${order.id}, 'cancelled')" ${order.status === 'cancelled' ? 'disabled' : ''}>
+                        <i class="fas fa-times"></i> Kanselahin
+                    </button>
+                </div>
+            `;
+            
+            openModal('order-details-modal');
+        }
+
+        // Update order status
+        function updateOrderStatus(orderId, newStatus) {
+            const orderIndex = allDesigns.findIndex(d => d.id === orderId);
+            if (orderIndex === -1) return;
+            
+            allDesigns[orderIndex].status = newStatus;
+            localStorage.setItem(STORAGE_KEYS.DESIGNS, JSON.stringify(allDesigns));
+            
+            alert(`Order #${orderId} status updated to: ${newStatus}`);
+            closeModal('order-details-modal');
+            loadData();
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Utility function to darken color
+        function darkenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) - amt;
+            const G = (num >> 8 & 0x00FF) - amt;
+            const B = (num & 0x0000FF) - amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializeAdminDashboard);
+    </script>
+</body>
+</html>
